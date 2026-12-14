@@ -8,7 +8,7 @@
 - **Model:** Dell OptiPlex 7040 Micro (SFF)
 - **CPU:** Intel® Core™ i5-6500T (4C/4T @ 2.50GHz)
 - **Memory:** 16GB DDR4 2133MHz
-- **Storage:** 256GB NVMe SSD (Boot/VMZ) + [Add Secondary Storage if any]
+- **Storage:** 256GB NVMe SSD (Boot/VMZ)
 - **Power Management:** 65W OEM Adapter monitored for thermal stability under 24/7 load.
 
 ## 🛠️ Hypervisor Configuration
