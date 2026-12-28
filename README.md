@@ -86,7 +86,7 @@ All web services are exposed through **Nginx Proxy Manager** with SSL (`Force SS
 | **Tailscale** | OPNsense (`192.168.1.1`) | WireGuard mesh | Encrypted remote access without opening admin ports on WAN. |
 
 ### Dashboard & Monitoring Snapshots
-![Homepage Dashboard](docs\assets\Homepage.png)
+![Homepage Dashboard](docs/assets/Homepage.png)
 ![Uptime Kuma Status Board](docs/assets/Uptime_Kuma_status_board.png)
 
 ---
