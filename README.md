@@ -140,4 +140,13 @@ To protect a service (such as Stirling-PDF or Dozzle) with Authentik Forward Aut
 
 ## Repository Docs
 <!-- * `docs/architecture-and-operations.md` — Full topology, hardware details, and incident runbook. -->
-* `docs/authentik_setup_guide.md` — Step-by-step Authentik deployment and NPM Forward Auth walkthrough.
+* [Authentik Setup Guide](docs/guides/authentik_setup_guide.md) — Step-by-step Authentik deployment and NPM Forward Auth walkthrough.
+
+## Docker Stacks
+* [Authentik](docs/stacks/authentik/docker-compose.yml) — Centralized IdP, PostgreSQL, and worker stack ([`.env.example`](stacks/authentik/.env.example))
+* [Dozzle](docs/stacks/dozzle/docker-compose.yml) — Real-time Docker container log viewer
+* [Homepage](docs/stacks/homepage/docker-compose.yml) — Homelab dashboard
+* [Nginx Proxy Manager](docs/stacks/npm/docker-compose.yml) — Reverse proxy and MariaDB stack ([`.env.example`](stacks/npm/.env.example))
+* [Stirling-PDF](docs/stacks/stirling-pdf/docker-compose.yml) — Self-hosted PDF toolkit
+* [Uptime Kuma](docs/stacks/uptime-kuma/docker-compose.yml) — Service and endpoint monitoring
+* [WUD (What's Up Docker)](docs/stacks/wud/docker-compose.yml) — Container image update tracker ([`.env.example`](stacks/wud/.env.example))
