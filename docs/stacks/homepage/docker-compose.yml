@@ -1,0 +1,13 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - TZ=America/Toronto
+      - HOMEPAGE_ALLOWED_HOSTS=dashboard.homelab.example.com,192.168.1.150:3000
+    restart: unless-stopped

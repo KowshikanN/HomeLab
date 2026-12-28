@@ -1,0 +1,12 @@
+services:
+  wud:
+    image: getwud/wud:latest
+    container_name: wud
+    restart: unless-stopped
+    ports:
+      - "3030:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./wud-store:/store:rw
+    environment:
+      WUD_TRIGGER_DISCORD_HOMELAB_URL: ${WUD_TRIGGER_DISCORD_HOMELAB_URL}

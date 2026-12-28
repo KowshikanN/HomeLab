@@ -1,0 +1,30 @@
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: unless-stopped
+    ports:
+      - '80:80'      # Public HTTP Traffic
+      - '81:81'      # Admin Web Console
+      - '443:443'    # Public HTTPS Traffic
+    environment:
+      DB_MYSQL_HOST: "db"
+      DB_MYSQL_PORT: 3306
+      DB_MYSQL_USER: "${DB_MYSQL_USER:-npm}"
+      DB_MYSQL_PASSWORD: "${DB_MYSQL_PASSWORD:?database password required}"
+      DB_MYSQL_NAME: "${DB_MYSQL_NAME:-npm}"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    depends_on:
+      - db
+
+  db:
+    image: 'jc21/mariadb-aria:latest'
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?root password required}"
+      MYSQL_DATABASE: "${DB_MYSQL_NAME:-npm}"
+      MYSQL_USER: "${DB_MYSQL_USER:-npm}"
+      MYSQL_PASSWORD: "${DB_MYSQL_PASSWORD:?database password required}"
+    volumes:
+      - ./mysql:/var/lib/mysql

@@ -1,0 +1,14 @@
+services:
+  stirling-pdf:
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+    container_name: stirling-pdf
+    ports:
+      - '8085:8080'
+    volumes:
+      - ./stirling-data/tessdata:/usr/share/tessdata   # OCR language files
+      - ./stirling-data/configs:/configs              # App settings & config
+      - ./stirling-data/logs:/logs
+    environment:
+      - SECURITY_ENABLELOGIN=false                    # Set to true if you want user logins
+      - SYSTEM_DEFAULTLOCALE=en-US
+    restart: unless-stopped
