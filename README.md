@@ -141,6 +141,7 @@ To protect a service (such as Stirling-PDF or Dozzle) with Authentik Forward Aut
 ## Repository Docs
 <!-- * `docs/architecture-and-operations.md` — Full topology, hardware details, and incident runbook. -->
 * [Authentik Setup Guide](docs/guides/authentik_setup_guide.md) — Step-by-step Authentik deployment and NPM Forward Auth walkthrough.
+* [DNS & Kea DHCPv4 Cutover Runbook](docs/runbooks/dns-dhcp-cutover.md) — OPNsense VLAN 10 cutover, Kea reservations, Unbound DNS, and triage checks.
 
 ## Docker Stacks
 * [Authentik](docs/stacks/authentik/docker-compose.yml) — Centralized IdP, PostgreSQL, and worker stack ([`.env.example`](stacks/authentik/.env.example))
