@@ -1,6 +1,6 @@
 # Homelab Infrastructure & Operations
 
-Self-hosted homelab running **OPNsense** routing/DHCP, **Proxmox VE** virtualization, **Docker Compose** application stacks, and **Authentik** single sign-on behind **Nginx Proxy Manager (NPM)**, with **Tailscale** for encrypted remote access.
+Self-hosted homelab running **OPNsense** routing/DHCP, **Proxmox VE** virtualization, **Docker Compose** application stacks, and **Authentik** single sign-on behind **Nginx Proxy Manager (NPM)**, with **Tailscale** on **OPNsense** for encrypted remote access.
 
 ---
 
@@ -16,8 +16,9 @@ graph TD
         SW[TP-Link Managed Switch<br/>192.168.1.2]
     end
 
-    subgraph Firewall [Edge Firewall & DHCP]
+    subgraph Firewall [Edge Firewall, DHCP & Tailscale]
         OPN[OPNsense Firewall<br/>Dell OptiPlex Micro<br/>192.168.1.1]
+        TS[Tailscale Subnet Router<br/>OPNsense]
     end
 
     subgraph Hypervisor [Virtualization Host: pve01]
@@ -34,12 +35,12 @@ graph TD
         KUMA[Uptime Kuma<br/>Port 3001]
         HOME[Homepage]
         WUD[What's Up Docker - WUD]
-        TS[Tailscale Subnet Router]
     end
 
     ISP -->|Port 1: Untagged VLAN 99| SW
     SW -->|Port 2: Trunk VLAN 10, 99| OPN
     SW -->|Port 3: Untagged VLAN 10| PVE
+    OPN --> TS
     PVE --> VM100
     PVE --> LXC102
     VM100 --> NPM
@@ -49,7 +50,6 @@ graph TD
     VM100 --> KUMA
     VM100 --> HOME
     VM100 --> WUD
-    VM100 --> TS
 ```
 
 ---
@@ -57,7 +57,7 @@ graph TD
 ## Hardware & Network Layout
 
 ### Nodes & Switch
-* **Edge Firewall (`gw-fw-01`):** Dell OptiPlex Micro running OPNsense (`192.168.1.1`), handling 802.1Q routing, Kea DHCPv4, DNS, and firewall rules.
+* **Edge Firewall (`gw-fw-01`):** Dell OptiPlex Micro running OPNsense (`192.168.1.1`), handling 802.1Q routing, Kea DHCPv4, DNS, firewall rules, and Tailscale remote access.
 * **Hypervisor (`pve01`):** Dell OptiPlex Micro running Proxmox VE (`192.168.1.10`), hosting KVM VMs and LXC containers.
 * **Managed Switch (`sw-core-01`):** TP-Link 8-port managed switch (`192.168.1.2`) enforcing VLAN segmentation.
 * **Workstation (`wkst-mgmt-01`):** Management workstation / laptop on the LAN for administration and development.
@@ -83,7 +83,7 @@ All web services are exposed through **Nginx Proxy Manager** with SSL (`Force SS
 | **Uptime Kuma** | `http://192.168.1.150:3001` | Private LAN / Tailscale | Uptime and endpoint monitoring (`2` tag tracked; avoid switching to `2-slim-rootless` without migrating data/permissions). |
 | **WUD** | Internal Docker stack | Private LAN / Tailscale | Monitors container image updates; use WUD labels (`wud.watch=false` on PostgreSQL `16-alpine` and `wud.tag.include` on Uptime Kuma) to ignore unwanted tags. |
 | **Crafty-Controller** | `https://192.168.1.151:8443` | Local Subnet | Game server management on unprivileged LXC 102 (Debian). |
-| **Tailscale** | Subnet router on `192.168.1.150` | WireGuard mesh | Encrypted remote access without opening admin ports on WAN. |
+| **Tailscale** | OPNsense (`192.168.1.1`) | WireGuard mesh | Encrypted remote access without opening admin ports on WAN. |
 
 ---
 
@@ -126,7 +126,7 @@ To protect a service (such as Stirling-PDF or Dozzle) with Authentik Forward Aut
 
 ### Backups & Triage
 * Run regular Proxmox VM/LXC backups (`vzdump`) and keep copies of `~/docker/` Compose/env files and database dumps off the single host disk.
-* When troubleshooting an outage, check switch link LEDs, test `ping -c 4 192.168.1.1`, verify `ip -br a` on the Ubuntu VM (`192.168.1.150`), and inspect container logs via Dozzle or `docker compose logs`.
+* When troubleshooting an outage, check switch link LEDs, test `ping -c 4 192.168.1.1`, verify `ip -br a` on the Ubuntu VM (`192.168.1.150`), confirm Tailscale status on OPNsense, and inspect container logs via Dozzle or `docker compose logs`.
 
 ---
 
