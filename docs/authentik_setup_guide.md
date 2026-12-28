@@ -33,9 +33,11 @@ mkdir -p ~/docker/authentik && cd ~/docker/authentik
 ### Step 2: Download the Compose Specification
 Download the Authentik Docker Compose file:
 ```bash
-wget -O compose.yml [https://docs.goauthentik.io/compose.yml](https://docs.goauthentik.io/compose.yml)
+wget -O compose.yml https://docs.goauthentik.io/compose.yml
 ```
 - **Verification:** Run `ls -l compose.yml` to confirm the Compose file is present.
+
+- **Note:** Populate any required database/secret variables in a local .env file (excluded via .gitignore) before starting the stack.
 
 ### Step 3: Launch the Authentik Stack
 Start all containers in detached mode:
@@ -47,12 +49,12 @@ docker compose up -d
 ### Step 4: Initial Administrator Onboarding
 1. Navigate in your browser to (keeping the trailing slash):
    ```text
-   [http://192.168.1.150:9000/if/flow/initial-setup/](http://192.168.1.150:9000/if/flow/initial-setup/)
+   http://192.168.1.150:9000/if/flow/initial-setup/
    ```
 2. Configure the administrative email address and set a strong password for the default administrator account (`akadmin`).
 3. Set the **Base URL** in system settings to your HTTPS reverse proxy endpoint:
    ```text
-   [https://auth.homelab.example.com](https://auth.homelab.example.com)
+   https://auth.homelab.example.com
    ```
 4. Click **Continue** and verify access to the Authentik Admin Interface.
 
@@ -125,12 +127,9 @@ if ($ak_http_host = "") {
     set $ak_http_host $host;
 }
 
-# Increase upload limit for PDF operations
-client_max_body_size 100M;
-
 # Authentik Outpost endpoint (unauthenticated verification path)
 location /outpost.goauthentik.io {
-    proxy_pass              [http://192.168.1.150:9000/outpost.goauthentik.io](http://192.168.1.150:9000/outpost.goauthentik.io);
+    proxy_pass              http://192.168.1.150:9000/outpost.goauthentik.io;
     proxy_set_header        Host $ak_http_host;
     proxy_set_header        X-Original-URL $scheme://$ak_http_host$request_uri;
     add_header              Set-Cookie $auth_cookie;
@@ -257,7 +256,7 @@ if ($ak_http_host = "") {
 
 # Authentik Outpost endpoint (unauthenticated verification path)
 location /outpost.goauthentik.io {
-    proxy_pass              [http://192.168.1.150:9000/outpost.goauthentik.io](http://192.168.1.150:9000/outpost.goauthentik.io);
+    proxy_pass              http://192.168.1.150:9000/outpost.goauthentik.io;
     proxy_set_header        Host $ak_http_host;
     proxy_set_header        X-Original-URL $scheme://$ak_http_host$request_uri;
     add_header              Set-Cookie $auth_cookie;
