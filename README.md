@@ -85,6 +85,10 @@ All web services are exposed through **Nginx Proxy Manager** with SSL (`Force SS
 | **Crafty-Controller** | `https://192.168.1.151:8443` | Local Subnet | Game server management on unprivileged LXC 102 (Debian). |
 | **Tailscale** | OPNsense (`192.168.1.1`) | WireGuard mesh | Encrypted remote access without opening admin ports on WAN. |
 
+### Dashboard & Monitoring Snapshots
+![Homepage Dashboard](docs\assets\Homepage.png)
+![Uptime Kuma Status Board](docs/assets/Uptime_Kuma_status_board.png)
+
 ---
 
 ## Authentik Forward Auth Setup (NPM)
@@ -119,6 +123,10 @@ To protect a service (such as Stirling-PDF or Dozzle) with Authentik Forward Aut
    ```bash
    docker image prune -a -f
    ```
+
+### Logs & Update Tracking
+![Dozzle Container Logs](docs/assets/Dozzle.png)
+![What's Up Docker (WUD) Updates](docs/assets/WUD.png)
 
 ### Clean Shutdown & Startup Order
 * **Shut down:** Stop VMs/LXCs cleanly in Proxmox -> shut down `pve01` -> power off OPNsense -> power off the TP-Link switch.
