@@ -131,5 +131,5 @@ To protect a service (such as Stirling-PDF or Dozzle) with Authentik Forward Aut
 ---
 
 ## Repository Docs
-* `docs/architecture-and-operations.md` — Full topology, hardware details, and incident runbook.
-* `docs/authentik-sso-setup.md` — Step-by-step Authentik deployment and NPM Forward Auth walkthrough.
+<!-- * `docs/architecture-and-operations.md` — Full topology, hardware details, and incident runbook. -->
+* `docs/authentik_setup_guide.md` — Step-by-step Authentik deployment and NPM Forward Auth walkthrough.
